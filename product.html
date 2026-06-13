@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Meera Kundan Necklace Set — Shri Tirupati Art Jewellery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --gold:#C9A227; --gold-deep:#A9821B; --ink:#111111; --cream:#FFF8E7;
+    --ivory:#FBF7F0; --maroon:#7E1F35; --maroon-deep:#5E1626; --bronze:#8A7A5C;
+    --line:rgba(17,17,17,0.08); --line-gold:rgba(201,162,39,0.35);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Inter',sans-serif;background:var(--ivory);color:var(--ink);-webkit-font-smoothing:antialiased;}
+  img{display:block;max-width:100%;}
+  a{text-decoration:none;color:inherit;}
+  .container{max-width:1280px;margin:0 auto;padding:0 24px;}
+
+  /* header (compact, reused) */
+  header.main{background:var(--ivory);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50;}
+  .navwrap{display:flex;align-items:center;justify-content:space-between;padding:18px 24px;max-width:1280px;margin:0 auto;}
+  .logo{font-family:'Playfair Display',serif;font-size:24px;font-weight:600;display:flex;flex-direction:column;line-height:1;}
+  .logo span{font-size:10px;letter-spacing:0.32em;color:var(--bronze);font-family:'Inter',sans-serif;font-weight:500;margin-top:5px;}
+  nav.primary{display:flex;gap:34px;}
+  nav.primary a{font-size:13.5px;letter-spacing:0.04em;font-weight:500;color:var(--ink);}
+  nav.primary a:hover{color:var(--gold-deep);}
+  .navicons{display:flex;align-items:center;gap:22px;}
+  .navicons a{font-size:19px;position:relative;}
+  .badge{position:absolute;top:-6px;right:-9px;background:var(--maroon);color:#fff;font-size:10px;font-weight:600;border-radius:50%;width:16px;height:16px;display:flex;align-items:center;justify-content:center;}
+
+  /* breadcrumb */
+  .breadcrumb{padding:18px 0;font-size:12.5px;color:var(--bronze);letter-spacing:0.02em;}
+  .breadcrumb a:hover{color:var(--gold-deep);}
+  .breadcrumb span{margin:0 8px;color:#ccc;}
+
+  /* product layout */
+  .pdp{display:grid;grid-template-columns:1fr 1fr;gap:64px;padding-bottom:80px;}
+  .gallery{display:flex;gap:16px;}
+  .thumbs{display:flex;flex-direction:column;gap:12px;width:84px;}
+  .thumbs img{width:84px;height:84px;object-fit:cover;border:1px solid var(--line);cursor:pointer;transition:border-color .2s;}
+  .thumbs img.active{border-color:var(--gold);}
+  .main-image{flex:1;position:relative;background:var(--cream);overflow:hidden;aspect-ratio:4/5;cursor:zoom-in;}
+  .main-image img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease;}
+  .main-image:hover img{transform:scale(1.15);}
+  .zoom-hint{position:absolute;bottom:14px;right:14px;background:rgba(255,255,255,0.85);font-size:11px;letter-spacing:0.1em;text-transform:uppercase;padding:6px 12px;font-weight:500;color:var(--bronze);}
+
+  .pinfo .pcat{font-size:12px;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold-deep);font-weight:500;margin-bottom:10px;}
+  .pinfo h1{font-family:'Playfair Display',serif;font-size:clamp(28px,3.4vw,38px);font-weight:600;line-height:1.2;margin-bottom:12px;}
+  .pinfo .rating{display:flex;align-items:center;gap:10px;margin-bottom:18px;}
+  .pinfo .rating .stars{color:var(--gold);font-size:14px;letter-spacing:2px;}
+  .pinfo .rating span{font-size:13px;color:#777;}
+  .pinfo .price-row{display:flex;align-items:baseline;gap:14px;margin-bottom:6px;}
+  .pinfo .price-row .now{font-family:'Playfair Display',serif;font-size:30px;font-weight:600;}
+  .pinfo .price-row .was{font-size:16px;color:#aaa;text-decoration:line-through;}
+  .pinfo .price-row .off{font-size:12.5px;color:var(--maroon);font-weight:600;background:rgba(126,31,53,0.07);padding:4px 10px;}
+  .pinfo .tax{font-size:12.5px;color:#999;margin-bottom:26px;}
+  .pinfo .desc{font-size:14.5px;line-height:1.9;color:#555;font-weight:300;margin-bottom:28px;max-width:480px;}
+
+  .opt-block{margin-bottom:26px;}
+  .opt-block p.label{font-size:12.5px;letter-spacing:0.1em;text-transform:uppercase;font-weight:500;margin-bottom:12px;color:#444;}
+  .swatches{display:flex;gap:10px;}
+  .swatch{width:38px;height:38px;border-radius:50%;border:2px solid transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+  .swatch.active{border-color:var(--gold);}
+  .swatch .dot{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);}
+  .gold-dot{background:#D4AF37;} .rose-dot{background:#E0BFB8;} .silver-dot{background:#C9C9C9;}
+
+  .qty-row{display:flex;align-items:center;gap:18px;margin-bottom:30px;}
+  .qty-box{display:flex;align-items:center;border:1px solid var(--ink);}
+  .qty-box button{width:40px;height:44px;background:none;border:none;font-size:16px;cursor:pointer;}
+  .qty-box span{width:40px;text-align:center;font-size:14px;font-weight:500;}
+  .stock{font-size:12.5px;color:#3a7d44;display:flex;align-items:center;gap:6px;}
+  .stock::before{content:'';width:7px;height:7px;border-radius:50%;background:#3a7d44;display:block;}
+
+  .action-row{display:flex;gap:14px;margin-bottom:30px;}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:16px 28px;font-size:13px;letter-spacing:0.1em;text-transform:uppercase;font-weight:500;border-radius:2px;transition:all .25s ease;cursor:pointer;border:1px solid transparent;flex:1;}
+  .btn-primary{background:var(--ink);color:var(--cream);}
+  .btn-primary:hover{background:var(--maroon);}
+  .btn-gold{background:var(--gold);color:var(--ink);}
+  .btn-gold:hover{background:var(--gold-deep);color:#fff;}
+  .btn-outline{border:1px solid var(--ink);color:var(--ink);background:transparent;flex:0 0 auto;width:54px;font-size:18px;}
+  .btn-outline:hover{background:var(--ink);color:var(--cream);}
+  .wa-btn{flex:1;background:#25D366;color:#fff;}
+  .wa-btn:hover{background:#1ebb59;}
+
+  .trust-row{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-bottom:34px;}
+  .trust-item{background:var(--ivory);padding:18px 14px;text-align:center;}
+  .trust-item .ic{font-size:22px;margin-bottom:8px;}
+  .trust-item p{font-size:11.5px;letter-spacing:0.04em;color:#555;line-height:1.5;}
+
+  /* accordion */
+  .accordion-item{border-top:1px solid var(--line);}
+  .accordion-item:last-child{border-bottom:1px solid var(--line);}
+  .accordion-head{display:flex;justify-content:space-between;align-items:center;padding:18px 0;cursor:pointer;font-family:'Playfair Display',serif;font-size:16px;font-weight:600;}
+  .accordion-head .plus{font-size:18px;color:var(--gold-deep);transition:transform .25s;}
+  .accordion-item.open .plus{transform:rotate(45deg);}
+  .accordion-body{display:none;padding:0 0 22px;font-size:13.5px;line-height:1.9;color:#666;font-weight:300;}
+  .accordion-item.open .accordion-body{display:block;}
+  .accordion-body table{width:100%;border-collapse:collapse;font-size:13px;}
+  .accordion-body td{padding:8px 0;border-bottom:1px solid var(--line);}
+  .accordion-body td:first-child{color:#999;width:160px;}
+
+  /* sections */
+  section{padding:0 0 88px;}
+  .section-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:40px;flex-wrap:wrap;gap:20px;}
+  .eyebrow{display:flex;align-items:center;gap:12px;font-size:12px;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold-deep);font-weight:500;margin-bottom:14px;}
+  .eyebrow::before{content:'';display:block;width:28px;height:1px;background:var(--gold);}
+  .section-title{font-family:'Playfair Display',serif;font-size:clamp(24px,3vw,34px);font-weight:600;line-height:1.15;}
+
+  /* related products */
+  .product-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;}
+  .pcard{cursor:pointer;}
+  .pcard .pimg{position:relative;aspect-ratio:3/4;overflow:hidden;background:var(--cream);margin-bottom:16px;}
+  .pcard .pimg img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease;}
+  .pcard:hover .pimg img{transform:scale(1.06);}
+  .pcard .pcat{font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--bronze);font-weight:500;}
+  .pcard h3{font-family:'Playfair Display',serif;font-size:16px;font-weight:600;margin:6px 0 8px;}
+  .pprice .now{font-size:15px;font-weight:600;}
+  .pprice .was{font-size:13px;color:#999;text-decoration:line-through;margin-left:8px;}
+
+  /* reviews */
+  .review-summary{display:flex;gap:48px;align-items:center;padding:32px;background:var(--cream);margin-bottom:40px;flex-wrap:wrap;}
+  .review-score{font-family:'Playfair Display',serif;font-size:56px;font-weight:600;line-height:1;}
+  .review-score-sub{font-size:13px;color:var(--bronze);margin-top:6px;}
+  .bar-row{display:flex;align-items:center;gap:10px;font-size:12.5px;color:#666;margin-bottom:6px;width:280px;}
+  .bar-row .bar{flex:1;height:6px;background:var(--line);position:relative;}
+  .bar-row .bar div{position:absolute;left:0;top:0;height:100%;background:var(--gold);}
+  .review-item{padding:22px 0;border-top:1px solid var(--line);}
+  .review-item .stars{color:var(--gold);font-size:13px;letter-spacing:2px;margin-bottom:8px;}
+  .review-item h4{font-size:14px;font-weight:500;margin-bottom:6px;}
+  .review-item p{font-size:13.5px;color:#666;line-height:1.8;font-weight:300;margin-bottom:8px;}
+  .review-item span{font-size:12px;color:#aaa;}
+  .review-item .reviewer{display:flex;align-items:center;gap:10px;margin-top:10px;}
+  .review-item .reviewer img{width:32px;height:32px;border-radius:50%;object-fit:cover;}
+
+  /* sticky bar */
+  .sticky-bar{
+    position:sticky;bottom:0;left:0;right:0;background:var(--ivory);border-top:1px solid var(--line);
+    display:none;align-items:center;justify-content:space-between;padding:14px 24px;z-index:40;
+    box-shadow:0 -4px 16px rgba(0,0,0,0.05);
+  }
+  .sticky-bar.show{display:flex;}
+  .sticky-bar .info{display:flex;align-items:center;gap:14px;}
+  .sticky-bar img{width:48px;height:48px;object-fit:cover;}
+  .sticky-bar h5{font-family:'Playfair Display',serif;font-size:14px;font-weight:600;}
+  .sticky-bar .price{font-size:14px;font-weight:600;}
+  .sticky-bar .btn{padding:13px 26px;flex:none;}
+
+  footer{background:var(--ink);color:#C9C2B4;text-align:center;padding:40px 0;font-size:12.5px;}
+
+  @media (max-width:1024px){
+    nav.primary{display:none;}
+    .pdp{grid-template-columns:1fr;gap:32px;}
+    .gallery{flex-direction:column-reverse;}
+    .thumbs{flex-direction:row;width:auto;}
+    .product-grid{grid-template-columns:repeat(2,1fr);gap:18px;}
+    .trust-row{grid-template-columns:1fr;}
+    .review-summary{gap:24px;}
+  }
+</style>
+</head>
+<body>
+
+<header class="main">
+  <div class="navwrap">
+    <div class="logo">Shri Tirupati <span>ART JEWELLERY</span></div>
+    <nav class="primary">
+      <a href="index.html">Home</a>
+      <a href="#">Bridal</a>
+      <a href="shop.html">Necklace Sets</a>
+      <a href="#">Bangles</a>
+      <a href="#">Earrings</a>
+      <a href="#">Rings</a>
+      <a href="#">New Arrivals</a>
+      <a href="#">Wholesale</a>
+    </nav>
+    <div class="navicons">
+      <a href="#" aria-label="Search">🔍</a>
+      <a href="#" aria-label="Account">👤</a>
+      <a href="#" aria-label="Wishlist" style="position:relative;">♡<span class="badge">3</span></a>
+      <a href="#" aria-label="Cart" style="position:relative;">🛍<span class="badge">2</span></a>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <div class="breadcrumb">
+    <a href="index.html">Home</a><span>/</span>
+    <a href="shop.html">Necklace Sets</a><span>/</span>
+    <span style="color:var(--ink);">Meera Kundan Necklace Set</span>
+  </div>
+
+  <div class="pdp">
+    <div class="gallery">
+      <div class="thumbs">
+        <img class="active" src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?q=80&w=300&auto=format&fit=crop" alt="Meera Kundan Necklace Set — front view" onclick="document.getElementById('mainImg').src=this.src.replace('w=300','w=900');document.querySelectorAll('.thumbs img').forEach(t=>t.classList.remove('active'));this.classList.add('active');" />
+        <img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?q=80&w=300&auto=format&fit=crop" alt="Meera Kundan Necklace Set — detail close-up" onclick="document.getElementById('mainImg').src=this.src.replace('w=300','w=900');document.querySelectorAll('.thumbs img').forEach(t=>t.classList.remove('active'));this.classList.add('active');" />
+        <img src="https://images.unsplash.com/photo-1573408301185-9146fe634ad0?q=80&w=300&auto=format&fit=crop" alt="Meera Kundan Necklace Set — layered styling" onclick="document.getElementById('mainImg').src=this.src.replace('w=300','w=900');document.querySelectorAll('.thumbs img').forEach(t=>t.classList.remove('active'));this.classList.add('active');" />
+        <img src="https://images.unsplash.com/photo-1610694955371-d4a3e0ce4b52?q=80&w=300&auto=format&fit=crop" alt="Meera Kundan Necklace Set — worn by bride" onclick="document.getElementById('mainImg').src=this.src.replace('w=300','w=900');document.querySelectorAll('.thumbs img').forEach(t=>t.classList.remove('active'));this.classList.add('active');" />
+        <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?q=80&w=300&auto=format&fit=crop" alt="Matching jhumka earrings included in set" onclick="document.getElementById('mainImg').src=this.src.replace('w=300','w=900');document.querySelectorAll('.thumbs img').forEach(t=>t.classList.remove('active'));this.classList.add('active');" />
+      </div>
+      <div class="main-image">
+        <img id="mainImg" src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?q=80&w=900&auto=format&fit=crop" alt="Meera Kundan Necklace Set" />
+        <span class="zoom-hint">Hover to zoom</span>
+      </div>
+    </div>
+
+    <div class="pinfo">
+      <p class="pcat">Necklace Sets · Bridal</p>
+      <h1>Meera Kundan Necklace Set</h1>
+      <div class="rating"><span class="stars">★★★★★</span><span>4.8 out of 5 (128 reviews)</span></div>
+      <div class="price-row">
+        <span class="now">₹2,499</span>
+        <span class="was">₹3,999</span>
+        <span class="off">38% OFF</span>
+      </div>
+      <p class="tax">Inclusive of all taxes · Free shipping on prepaid orders</p>
+      <p class="desc">A statement Kundan necklace set finished with hand-set pearls and AD stones on an antique gold-tone base. Comes complete with matching jhumka earrings — perfect for weddings, sangeet and festive occasions. Lightweight alloy construction for all-day comfort.</p>
+
+      <div class="opt-block">
+        <p class="label">Finish</p>
+        <div class="swatches">
+          <div class="swatch active"><div class="dot gold-dot"></div></div>
+          <div class="swatch"><div class="dot rose-dot"></div></div>
+          <div class="swatch"><div class="dot silver-dot"></div></div>
+        </div>
+      </div>
+
+      <div class="qty-row">
+        <div class="qty-box">
+          <button onclick="var s=document.getElementById('qty');s.innerText=Math.max(1,parseInt(s.innerText)-1)">−</button>
+          <span id="qty">1</span>
+          <button onclick="var s=document.getElementById('qty');s.innerText=parseInt(s.innerText)+1">+</button>
+        </div>
+        <p class="stock">In stock — 14 sets left</p>
+      </div>
+
+      <div class="action-row">
+        <button class="btn btn-primary">Add to Cart</button>
+        <button class="btn btn-gold">Buy Now</button>
+        <button class="btn btn-outline" aria-label="Add to wishlist">♡</button>
+      </div>
+      <div class="action-row" style="margin-top:-16px;">
+        <button class="btn wa-btn">💬 &nbsp;Ask on WhatsApp</button>
+      </div>
+
+      <div class="trust-row">
+        <div class="trust-item"><div class="ic">🚚</div><p>Free shipping on<br>prepaid orders ₹999+</p></div>
+        <div class="trust-item"><div class="ic">↩️</div><p>7-day easy returns<br>&amp; exchange</p></div>
+        <div class="trust-item"><div class="ic">🛡️</div><p>100% secure<br>checkout</p></div>
+      </div>
+
+      <div class="accordion">
+        <div class="accordion-item open" onclick="this.classList.toggle('open')">
+          <div class="accordion-head"><span>Specifications</span><span class="plus">+</span></div>
+          <div class="accordion-body">
+            <table>
+              <tr><td>Material</td><td>Alloy with gold polish, Kundan &amp; pearl work</td></tr>
+              <tr><td>Set Includes</td><td>1 Necklace, 1 Pair Earrings</td></tr>
+              <tr><td>Weight</td><td>Approx. 145g</td></tr>
+              <tr><td>SKU</td><td>STJ-NK-1042</td></tr>
+              <tr><td>Care</td><td>Avoid contact with perfume &amp; water; store in box</td></tr>
+            </table>
+          </div>
+        </div>
+        <div class="accordion-item" onclick="this.classList.toggle('open')">
+          <div class="accordion-head"><span>Shipping &amp; Returns</span><span class="plus">+</span></div>
+          <div class="accordion-body">
+            <p>Dispatched within 1-2 business days. Delivery in 3-7 days across India. Cash on Delivery available on all orders below ₹5,000. Easy 7-day returns if the product is unused and in original packaging.</p>
+          </div>
+        </div>
+        <div class="accordion-item" onclick="this.classList.toggle('open')">
+          <div class="accordion-head"><span>Wholesale Pricing</span><span class="plus">+</span></div>
+          <div class="accordion-body">
+            <p>Buying for resale? Get up to 40% off on orders of 6+ sets. <a href="#" style="color:var(--gold-deep);text-decoration:underline;">Submit a wholesale enquiry</a> for a custom quote.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sticky-bar" id="stickyBar">
+  <div class="info">
+    <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?q=80&w=100&auto=format&fit=crop" alt="Meera Kundan Necklace Set thumbnail" />
+    <div>
+      <h5>Meera Kundan Necklace Set</h5>
+      <p class="price">₹2,499</p>
+    </div>
+  </div>
+  <div style="display:flex;gap:10px;">
+    <button class="btn btn-primary">Add to Cart</button>
+    <button class="btn btn-gold">Buy Now</button>
+  </div>
+</div>
+
+<section>
+  <div class="container" style="padding-top:60px;">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">Customer Feedback</div>
+        <h2 class="section-title">Ratings &amp; Reviews</h2>
+      </div>
+    </div>
+    <div class="review-summary">
+      <div>
+        <div class="review-score">4.8</div>
+        <p class="review-score-sub">128 ratings</p>
+      </div>
+      <div>
+        <div class="bar-row">5 ★ <div class="bar"><div style="width:78%"></div></div> 100</div>
+        <div class="bar-row">4 ★ <div class="bar"><div style="width:14%"></div></div> 18</div>
+        <div class="bar-row">3 ★ <div class="bar"><div style="width:5%"></div></div> 6</div>
+        <div class="bar-row">2 ★ <div class="bar"><div style="width:2%"></div></div> 2</div>
+        <div class="bar-row">1 ★ <div class="bar"><div style="width:1%"></div></div> 2</div>
+      </div>
+    </div>
+
+    <div class="review-item">
+      <div class="stars">★★★★★</div>
+      <h4>Exactly like the photos — stunning!</h4>
+      <p>I wore this for my engagement and it photographed beautifully. The pearls and stones are well secured, nothing fell off even after a full day of wear.</p>
+      <div class="reviewer">
+        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=80&auto=format&fit=crop" alt="Priya Sharma" />
+        <span>Priya Sharma · Verified Buyer</span>
+      </div>
+    </div>
+    <div class="review-item">
+      <div class="stars">★★★★★</div>
+      <h4>Great quality for the price</h4>
+      <p>Lightweight and comfortable. Packaging was secure and it arrived in 4 days. Will be ordering more for my sister's wedding.</p>
+      <div class="reviewer">
+        <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=80&auto=format&fit=crop" alt="Neha Gupta" />
+        <span>Neha Gupta · Verified Buyer</span>
+      </div>
+    </div>
+    <div class="review-item">
+      <div class="stars">★★★★☆</div>
+      <h4>Beautiful set, slightly heavier than expected</h4>
+      <p>Looks gorgeous and got tons of compliments. Just a bit heavier than I expected for "lightweight" but still very wearable.</p>
+      <div class="reviewer">
+        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=80&auto=format&fit=crop" alt="Sana Khan" />
+        <span>Sana Khan · Verified Buyer</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">You May Also Like</div>
+        <h2 class="section-title">Related Products</h2>
+      </div>
+    </div>
+    <div class="product-grid">
+      <div class="pcard">
+        <div class="pimg"><img src="https://images.unsplash.com/photo-1573408301185-9146fe634ad0?q=80&w=900&auto=format&fit=crop" alt="Layered Coin Necklace Set" /></div>
+        <p class="pcat">Necklace Sets</p>
+        <h3>Layered Coin Necklace Set</h3>
+        <div class="pprice"><span class="now">₹1,799</span></div>
+      </div>
+      <div class="pcard">
+        <div class="pimg"><img src="https://images.unsplash.com/photo-1602173574767-37ac01994b2a?q=80&w=900&auto=format&fit=crop" alt="Royal Polki Maang Tikka" /></div>
+        <p class="pcat">Maang Tikka</p>
+        <h3>Royal Polki Maang Tikka</h3>
+        <div class="pprice"><span class="now">₹899</span><span class="was">₹1,199</span></div>
+      </div>
+      <div class="pcard">
+        <div class="pimg"><img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?q=80&w=900&auto=format&fit=crop" alt="Pearl Drop Jhumka Earrings" /></div>
+        <p class="pcat">Earrings</p>
+        <h3>Pearl Drop Jhumka Earrings</h3>
+        <div class="pprice"><span class="now">₹699</span><span class="was">₹999</span></div>
+      </div>
+      <div class="pcard">
+        <div class="pimg"><img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?q=80&w=900&auto=format&fit=crop" alt="Royal Kundan Bridal Set" /></div>
+        <p class="pcat">Bridal Sets</p>
+        <h3>Royal Kundan Bridal Set</h3>
+        <div class="pprice"><span class="now">₹4,499</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Shri Tirupati Art Jewellery. All rights reserved.</footer>
+
+<script>
+  window.addEventListener('scroll', function(){
+    var bar = document.getElementById('stickyBar');
+    if(window.scrollY > 600){ bar.classList.add('show'); } else { bar.classList.remove('show'); }
+  });
+</script>
+
+</body>
+</html>

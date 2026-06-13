@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Your Cart — Shri Tirupati Art Jewellery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --gold:#C9A227; --gold-deep:#A9821B; --ink:#111111; --cream:#FFF8E7;
+    --ivory:#FBF7F0; --maroon:#7E1F35; --maroon-deep:#5E1626; --bronze:#8A7A5C;
+    --line:rgba(17,17,17,0.08); --line-gold:rgba(201,162,39,0.35);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Inter',sans-serif;background:var(--ivory);color:var(--ink);-webkit-font-smoothing:antialiased;}
+  img{display:block;max-width:100%;}
+  a{text-decoration:none;color:inherit;}
+  .container{max-width:1280px;margin:0 auto;padding:0 24px;}
+
+  header.main{background:var(--ivory);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50;}
+  .navwrap{display:flex;align-items:center;justify-content:space-between;padding:18px 24px;max-width:1280px;margin:0 auto;}
+  .logo{font-family:'Playfair Display',serif;font-size:24px;font-weight:600;display:flex;flex-direction:column;line-height:1;}
+  .logo span{font-size:10px;letter-spacing:0.32em;color:var(--bronze);font-family:'Inter',sans-serif;font-weight:500;margin-top:5px;}
+  nav.primary{display:flex;gap:34px;}
+  nav.primary a{font-size:13.5px;letter-spacing:0.04em;font-weight:500;color:var(--ink);}
+  .navicons{display:flex;align-items:center;gap:22px;}
+  .navicons a{font-size:19px;position:relative;}
+  .badge{position:absolute;top:-6px;right:-9px;background:var(--maroon);color:#fff;font-size:10px;font-weight:600;border-radius:50%;width:16px;height:16px;display:flex;align-items:center;justify-content:center;}
+
+  .page-head{padding:46px 0 30px;text-align:center;border-bottom:1px solid var(--line);}
+  .eyebrow{display:flex;align-items:center;justify-content:center;gap:12px;font-size:12px;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold-deep);font-weight:500;margin-bottom:14px;}
+  .eyebrow::before,.eyebrow::after{content:'';display:block;width:28px;height:1px;background:var(--gold);}
+  .page-head h1{font-family:'Playfair Display',serif;font-size:clamp(30px,4vw,46px);font-weight:600;}
+
+  /* steps */
+  .steps{display:flex;justify-content:center;gap:40px;margin-top:18px;font-size:12.5px;letter-spacing:0.08em;text-transform:uppercase;color:#bbb;font-weight:500;}
+  .steps .active{color:var(--ink);}
+  .steps span{display:flex;align-items:center;gap:8px;}
+  .steps .dot{width:8px;height:8px;border-radius:50%;background:#ddd;}
+  .steps .active .dot{background:var(--gold);}
+
+  .cart-layout{display:grid;grid-template-columns:1fr 380px;gap:48px;padding:48px 0 90px;}
+
+  /* cart items */
+  .cart-header-row{display:grid;grid-template-columns:3fr 1fr 1fr 1fr auto;gap:20px;padding-bottom:14px;border-bottom:1px solid var(--line);font-size:11.5px;letter-spacing:0.14em;text-transform:uppercase;color:var(--bronze);font-weight:500;}
+  .cart-item{display:grid;grid-template-columns:3fr 1fr 1fr 1fr auto;gap:20px;align-items:center;padding:24px 0;border-bottom:1px solid var(--line);}
+  .item-info{display:flex;gap:18px;align-items:center;}
+  .item-info img{width:84px;height:104px;object-fit:cover;background:var(--cream);}
+  .item-info h4{font-family:'Playfair Display',serif;font-size:15px;font-weight:600;margin-bottom:6px;line-height:1.3;}
+  .item-info p{font-size:12.5px;color:#999;}
+  .item-info .opt{font-size:12px;color:var(--bronze);margin-top:4px;}
+  .qty-box{display:flex;align-items:center;border:1px solid var(--ink);width:fit-content;}
+  .qty-box button{width:34px;height:36px;background:none;border:none;font-size:15px;cursor:pointer;}
+  .qty-box span{width:34px;text-align:center;font-size:13px;font-weight:500;}
+  .item-price{font-size:14px;font-weight:600;}
+  .item-total{font-size:14px;font-weight:600;}
+  .remove-btn{background:none;border:none;font-size:18px;color:#bbb;cursor:pointer;transition:color .2s;}
+  .remove-btn:hover{color:var(--maroon);}
+
+  .cart-actions{display:flex;justify-content:space-between;align-items:center;margin-top:28px;flex-wrap:wrap;gap:16px;}
+  .continue-link{font-size:13px;letter-spacing:0.05em;border-bottom:1px solid var(--ink);padding-bottom:3px;}
+  .continue-link:hover{color:var(--gold-deep);border-color:var(--gold-deep);}
+
+  /* recently viewed */
+  .recently-viewed{margin-top:60px;}
+  .recently-viewed h3{font-family:'Playfair Display',serif;font-size:20px;font-weight:600;margin-bottom:24px;}
+  .rv-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+  .rv-card .pimg{aspect-ratio:3/4;overflow:hidden;background:var(--cream);margin-bottom:10px;}
+  .rv-card img{width:100%;height:100%;object-fit:cover;}
+  .rv-card h4{font-family:'Playfair Display',serif;font-size:13.5px;font-weight:600;line-height:1.35;margin-bottom:4px;}
+  .rv-card p{font-size:13px;font-weight:600;}
+
+  /* summary */
+  .summary-box{
+    background:var(--cream);border:1px solid var(--line-gold);padding:32px;
+    position:sticky;top:100px;
+  }
+  .summary-box h3{font-family:'Playfair Display',serif;font-size:19px;font-weight:600;margin-bottom:24px;}
+
+  .coupon-row{display:flex;border:1px solid var(--ink);margin-bottom:24px;}
+  .coupon-row input{flex:1;border:none;background:transparent;padding:13px 16px;font-size:13px;outline:none;font-family:'Inter',sans-serif;}
+  .coupon-row button{background:var(--ink);color:var(--cream);border:none;padding:0 22px;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;font-weight:500;cursor:pointer;}
+  .coupon-applied{
+    display:flex;justify-content:space-between;align-items:center;background:rgba(62,92,58,0.08);
+    border:1px solid rgba(62,92,58,0.25);padding:10px 16px;font-size:12.5px;margin-bottom:24px;color:#3E5C3A;
+  }
+  .coupon-applied b{font-weight:600;}
+  .coupon-applied span{cursor:pointer;}
+
+  .summary-rows{display:flex;flex-direction:column;gap:14px;font-size:13.5px;padding-bottom:20px;border-bottom:1px solid var(--line-gold);margin-bottom:20px;}
+  .summary-rows .row{display:flex;justify-content:space-between;color:#555;}
+  .summary-rows .row.discount{color:#3E5C3A;}
+  .summary-rows .row.shipping span:last-child{font-weight:500;}
+
+  .shipping-note{font-size:12px;color:var(--bronze);margin-bottom:20px;line-height:1.6;background:rgba(201,162,39,0.08);padding:12px 14px;border-left:2px solid var(--gold);}
+
+  .summary-total{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:24px;}
+  .summary-total span:first-child{font-size:14px;font-weight:500;}
+  .summary-total span:last-child{font-family:'Playfair Display',serif;font-size:26px;font-weight:600;}
+
+  .btn{display:flex;align-items:center;justify-content:center;gap:10px;padding:17px 28px;font-size:13px;letter-spacing:0.1em;text-transform:uppercase;font-weight:500;border-radius:2px;transition:all .25s ease;cursor:pointer;border:1px solid transparent;width:100%;}
+  .btn-primary{background:var(--ink);color:var(--cream);}
+  .btn-primary:hover{background:var(--maroon);}
+
+  .trust-icons{display:flex;justify-content:center;gap:24px;margin-top:22px;font-size:11.5px;color:var(--bronze);}
+  .trust-icons span{display:flex;align-items:center;gap:6px;}
+
+  /* empty cart state */
+  .empty-cart{text-align:center;padding:80px 0;}
+  .empty-cart .ic{font-size:48px;margin-bottom:20px;}
+  .empty-cart h2{font-family:'Playfair Display',serif;font-size:24px;font-weight:600;margin-bottom:10px;}
+  .empty-cart p{font-size:14px;color:#777;margin-bottom:28px;}
+
+  footer{background:var(--ink);color:#C9C2B4;text-align:center;padding:40px 0;font-size:12.5px;margin-top:40px;}
+
+  @media (max-width:1024px){
+    nav.primary{display:none;}
+    .cart-layout{grid-template-columns:1fr;gap:32px;}
+    .cart-header-row{display:none;}
+    .cart-item{grid-template-columns:1fr;gap:14px;}
+    .item-price,.item-total{display:flex;justify-content:space-between;font-size:13px;color:#777;}
+    .item-price::before{content:'Price';}
+    .item-total::before{content:'Subtotal';font-weight:500;color:var(--ink);}
+    .summary-box{position:static;}
+    .rv-grid{grid-template-columns:repeat(2,1fr);}
+  }
+</style>
+</head>
+<body>
+
+<header class="main">
+  <div class="navwrap">
+    <div class="logo">Shri Tirupati <span>ART JEWELLERY</span></div>
+    <nav class="primary">
+      <a href="index.html">Home</a>
+      <a href="#">Bridal</a>
+      <a href="shop.html">Necklace Sets</a>
+      <a href="#">Bangles</a>
+      <a href="#">Earrings</a>
+      <a href="#">Rings</a>
+      <a href="#">New Arrivals</a>
+      <a href="#">Wholesale</a>
+    </nav>
+    <div class="navicons">
+      <a href="#" aria-label="Search">🔍</a>
+      <a href="#" aria-label="Account">👤</a>
+      <a href="#" aria-label="Wishlist" style="position:relative;">♡<span class="badge">3</span></a>
+      <a href="#" aria-label="Cart" style="position:relative;">🛍<span class="badge">2</span></a>
+    </div>
+  </div>
+</header>
+
+<div class="page-head">
+  <div class="eyebrow">Step 1 of 3</div>
+  <h1>Your Cart</h1>
+  <div class="steps">
+    <span class="active"><span class="dot"></span>Cart</span>
+    <span><span class="dot"></span>Checkout</span>
+    <span><span class="dot"></span>Confirmation</span>
+  </div>
+</div>
+
+<div class="container">
+  <div class="cart-layout">
+    <div class="cart-col">
+
+      <div class="cart-header-row">
+        <span>Product</span><span>Price</span><span>Quantity</span><span>Subtotal</span><span></span>
+      </div>
+
+      <div class="cart-item">
+        <div class="item-info">
+          <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?q=80&w=200&auto=format&fit=crop" alt="Meera Kundan Necklace Set" />
+          <div>
+            <h4>Meera Kundan Necklace Set</h4>
+            <p class="opt">Finish: Antique Gold</p>
+            <p style="margin-top:6px;">SKU: STJ-NK-1042</p>
+          </div>
+        </div>
+        <div class="item-price">₹2,499</div>
+        <div class="qty-box">
+          <button onclick="var s=this.nextElementSibling;s.innerText=Math.max(1,parseInt(s.innerText)-1)">−</button>
+          <span>1</span>
+          <button onclick="var s=this.previousElementSibling;s.innerText=parseInt(s.innerText)+1">+</button>
+        </div>
+        <div class="item-total">₹2,499</div>
+        <button class="remove-btn" aria-label="Remove item">✕</button>
+      </div>
+
+      <div class="cart-item">
+        <div class="item-info">
+          <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?q=80&w=200&auto=format&fit=crop" alt="Pearl Drop Jhumka Earrings" />
+          <div>
+            <h4>Pearl Drop Jhumka Earrings</h4>
+            <p class="opt">Finish: Rose Gold</p>
+            <p style="margin-top:6px;">SKU: STJ-ER-0568</p>
+          </div>
+        </div>
+        <div class="item-price">₹699</div>
+        <div class="qty-box">
+          <button onclick="var s=this.nextElementSibling;s.innerText=Math.max(1,parseInt(s.innerText)-1)">−</button>
+          <span>2</span>
+          <button onclick="var s=this.previousElementSibling;s.innerText=parseInt(s.innerText)+1">+</button>
+        </div>
+        <div class="item-total">₹1,398</div>
+        <button class="remove-btn" aria-label="Remove item">✕</button>
+      </div>
+
+      <div class="cart-actions">
+        <a href="shop.html" class="continue-link">← Continue Shopping</a>
+        <a href="#" class="continue-link" style="color:var(--maroon);border-color:var(--maroon);">Clear Cart</a>
+      </div>
+
+      <div class="recently-viewed">
+        <h3>Recently Viewed</h3>
+        <div class="rv-grid">
+          <div class="rv-card">
+            <div class="pimg"><img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?q=80&w=400&auto=format&fit=crop" alt="Royal Kundan Bridal Set" /></div>
+            <h4>Royal Kundan Bridal Set</h4>
+            <p>₹4,499</p>
+          </div>
+          <div class="rv-card">
+            <div class="pimg"><img src="https://images.unsplash.com/photo-1602173574767-37ac01994b2a?q=80&w=400&auto=format&fit=crop" alt="Royal Polki Maang Tikka" /></div>
+            <h4>Royal Polki Maang Tikka</h4>
+            <p>₹899</p>
+          </div>
+          <div class="rv-card">
+            <div class="pimg"><img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?q=80&w=400&auto=format&fit=crop" alt="Antique Temple Bangle Set" /></div>
+            <h4>Antique Temple Bangle Set</h4>
+            <p>₹1,299</p>
+          </div>
+          <div class="rv-card">
+            <div class="pimg"><img src="https://images.unsplash.com/photo-1573408301185-9146fe634ad0?q=80&w=400&auto=format&fit=crop" alt="Layered Coin Necklace Set" /></div>
+            <h4>Layered Coin Necklace Set</h4>
+            <p>₹1,799</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="summary-col">
+      <div class="summary-box">
+        <h3>Order Summary</h3>
+
+        <div class="coupon-applied">
+          <span><b>WELCOME10</b> applied — 10% off</span>
+          <span aria-label="Remove coupon">✕</span>
+        </div>
+
+        <div class="summary-rows">
+          <div class="row"><span>Subtotal (3 items)</span><span>₹3,897</span></div>
+          <div class="row discount"><span>Coupon discount</span><span>− ₹390</span></div>
+          <div class="row shipping"><span>Shipping</span><span>FREE</span></div>
+        </div>
+
+        <div class="shipping-note">
+          🎉 You've unlocked free shipping! Orders above ₹999 ship free across India.
+        </div>
+
+        <div class="summary-total">
+          <span>Total</span>
+          <span>₹3,507</span>
+        </div>
+
+        <button class="btn btn-primary">Proceed to Checkout →</button>
+
+        <div class="trust-icons">
+          <span>🔒 Secure Checkout</span>
+          <span>↩️ Easy Returns</span>
+          <span>🚚 COD Available</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<footer>© 2026 Shri Tirupati Art Jewellery. All rights reserved.</footer>
+
+</body>
+</html>

@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Shop All Jewellery — Shri Tirupati Art Jewellery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --gold:#C9A227; --gold-deep:#A9821B; --ink:#111111; --cream:#FFF8E7;
+    --ivory:#FBF7F0; --maroon:#7E1F35; --maroon-deep:#5E1626; --bronze:#8A7A5C;
+    --line:rgba(17,17,17,0.08); --line-gold:rgba(201,162,39,0.35);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Inter',sans-serif;background:var(--ivory);color:var(--ink);-webkit-font-smoothing:antialiased;}
+  img{display:block;max-width:100%;}
+  a{text-decoration:none;color:inherit;}
+  .container{max-width:1280px;margin:0 auto;padding:0 24px;}
+
+  header.main{background:var(--ivory);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50;}
+  .navwrap{display:flex;align-items:center;justify-content:space-between;padding:18px 24px;max-width:1280px;margin:0 auto;}
+  .logo{font-family:'Playfair Display',serif;font-size:24px;font-weight:600;display:flex;flex-direction:column;line-height:1;}
+  .logo span{font-size:10px;letter-spacing:0.32em;color:var(--bronze);font-family:'Inter',sans-serif;font-weight:500;margin-top:5px;}
+  nav.primary{display:flex;gap:34px;}
+  nav.primary a{font-size:13.5px;letter-spacing:0.04em;font-weight:500;color:var(--ink);}
+  nav.primary a:hover{color:var(--gold-deep);}
+  .navicons{display:flex;align-items:center;gap:22px;}
+  .navicons a{font-size:19px;position:relative;}
+  .badge{position:absolute;top:-6px;right:-9px;background:var(--maroon);color:#fff;font-size:10px;font-weight:600;border-radius:50%;width:16px;height:16px;display:flex;align-items:center;justify-content:center;}
+
+  /* page header */
+  .page-head{padding:46px 0 30px;text-align:center;border-bottom:1px solid var(--line);}
+  .shop-banner{
+    position:relative;height:220px;overflow:hidden;
+    background:var(--maroon-deep);
+  }
+  .shop-banner img{width:100%;height:100%;object-fit:cover;opacity:0.55;}
+  .shop-banner .overlay{
+    position:absolute;inset:0;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;color:var(--cream);
+    background:linear-gradient(to bottom, rgba(17,17,17,0.2), rgba(94,22,38,0.65));
+  }
+  .eyebrow{display:flex;align-items:center;justify-content:center;gap:12px;font-size:12px;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold-deep);font-weight:500;margin-bottom:14px;}
+  .eyebrow::before,.eyebrow::after{content:'';display:block;width:28px;height:1px;background:var(--gold);}
+  .page-head h1{font-family:'Playfair Display',serif;font-size:clamp(30px,4vw,46px);font-weight:600;}
+  .breadcrumb{font-size:12.5px;color:var(--bronze);margin-top:10px;}
+  .breadcrumb a:hover{color:var(--gold-deep);}
+  .breadcrumb span{margin:0 8px;color:#ccc;}
+
+  /* layout */
+  .shop-layout{display:grid;grid-template-columns:260px 1fr;gap:48px;padding:40px 0 90px;}
+
+  /* sidebar filters */
+  .filter-block{margin-bottom:32px;}
+  .filter-block h3{font-family:'Playfair Display',serif;font-size:15px;font-weight:600;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;}
+  .filter-block ul{list-style:none;}
+  .filter-block li{margin-bottom:11px;font-size:13.5px;color:#555;}
+  .filter-block label{display:flex;align-items:center;gap:10px;cursor:pointer;}
+  .filter-block input[type=checkbox]{accent-color:var(--gold-deep);width:15px;height:15px;}
+  .filter-block li span.count{margin-left:auto;color:#bbb;font-size:12px;}
+  .filter-block li label span.count{margin-left:auto;}
+
+  .price-slider{padding:6px 2px;}
+  .price-slider input[type=range]{width:100%;accent-color:var(--gold-deep);}
+  .price-range-vals{display:flex;justify-content:space-between;font-size:12.5px;color:#777;margin-top:6px;}
+
+  .color-swatches{display:flex;gap:10px;flex-wrap:wrap;}
+  .color-swatches .sw{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);cursor:pointer;position:relative;}
+  .color-swatches .sw.active::after{content:'';position:absolute;inset:-3px;border:1px solid var(--gold);border-radius:50%;}
+  .sw-gold{background:#D4AF37;} .sw-rose{background:#E0BFB8;} .sw-silver{background:#C9C9C9;}
+  .sw-red{background:#7E1F35;} .sw-green{background:#3E5C3A;} .sw-multi{background:linear-gradient(135deg,#D4AF37 0 50%,#7E1F35 50% 100%);}
+
+  .clear-filters{font-size:12.5px;letter-spacing:0.05em;text-transform:uppercase;color:var(--bronze);border-bottom:1px solid var(--bronze);padding-bottom:3px;cursor:pointer;font-weight:500;}
+
+  /* toolbar */
+  .toolbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px;flex-wrap:wrap;gap:14px;}
+  .toolbar .count{font-size:13.5px;color:#777;}
+  .toolbar .sort{display:flex;align-items:center;gap:10px;font-size:13px;}
+  .toolbar select{
+    border:1px solid var(--ink);background:transparent;padding:10px 16px;font-size:13px;
+    font-family:'Inter',sans-serif;color:var(--ink);cursor:pointer;
+  }
+
+  /* search bar */
+  .search-bar{display:flex;border:1px solid var(--ink);margin-bottom:28px;}
+  .search-bar input{flex:1;border:none;background:transparent;padding:14px 18px;font-size:14px;font-family:'Inter',sans-serif;outline:none;}
+  .search-bar button{background:var(--ink);color:var(--cream);border:none;padding:0 22px;font-size:16px;cursor:pointer;}
+
+  /* product grid */
+  .product-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;}
+  .pcard{cursor:pointer;}
+  .pcard .pimg{position:relative;aspect-ratio:3/4;overflow:hidden;background:var(--cream);margin-bottom:16px;}
+  .pcard .pimg img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease;}
+  .pcard:hover .pimg img{transform:scale(1.06);}
+  .ptag{position:absolute;top:12px;left:12px;background:var(--ink);color:var(--cream);font-size:10px;letter-spacing:0.12em;text-transform:uppercase;padding:5px 10px;font-weight:500;}
+  .ptag.sale{background:var(--maroon);}
+  .pwish{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:50%;background:rgba(255,248,231,0.92);display:flex;align-items:center;justify-content:center;font-size:15px;opacity:0;transform:translateY(-6px);transition:all .25s;}
+  .pcard:hover .pwish{opacity:1;transform:translateY(0);}
+  .quick-add{
+    position:absolute;bottom:0;left:0;right:0;background:var(--ink);color:var(--cream);
+    text-align:center;padding:13px;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;font-weight:500;
+    transform:translateY(100%);transition:transform .25s;
+  }
+  .pcard:hover .quick-add{transform:translateY(0);}
+  .pcard .pcat{font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--bronze);font-weight:500;}
+  .pcard h3{font-family:'Playfair Display',serif;font-size:17px;font-weight:600;margin:6px 0 8px;line-height:1.35;}
+  .pprice{display:flex;align-items:baseline;gap:10px;}
+  .pprice .now{font-size:16px;font-weight:600;}
+  .pprice .was{font-size:13px;color:#999;text-decoration:line-through;}
+  .pprice .off{font-size:11px;color:var(--maroon);font-weight:600;}
+  .stars{color:var(--gold);font-size:12px;letter-spacing:1px;margin-top:6px;}
+  .stars span{color:#999;font-size:11px;margin-left:6px;font-family:'Inter',sans-serif;}
+
+  /* pagination */
+  .pagination{display:flex;justify-content:center;gap:10px;margin-top:56px;}
+  .pagination a{
+    width:40px;height:40px;display:flex;align-items:center;justify-content:center;
+    border:1px solid var(--line);font-size:13.5px;font-weight:500;transition:all .2s;
+  }
+  .pagination a.active{background:var(--ink);color:var(--cream);border-color:var(--ink);}
+  .pagination a:hover:not(.active){border-color:var(--gold);color:var(--gold-deep);}
+
+  footer{background:var(--ink);color:#C9C2B4;text-align:center;padding:40px 0;font-size:12.5px;margin-top:40px;}
+
+  @media (max-width:1024px){
+    nav.primary{display:none;}
+    .shop-layout{grid-template-columns:1fr;gap:24px;}
+    .product-grid{grid-template-columns:repeat(2,1fr);gap:18px;}
+    .sidebar{order:2;border-top:1px solid var(--line);padding-top:24px;}
+  }
+  @media (max-width:600px){
+    .product-grid{grid-template-columns:1fr 1fr;gap:14px;}
+  }
+</style>
+</head>
+<body>
+
+<header class="main">
+  <div class="navwrap">
+    <div class="logo">Shri Tirupati <span>ART JEWELLERY</span></div>
+    <nav class="primary">
+      <a href="index.html">Home</a>
+      <a href="#">Bridal</a>
+      <a href="shop.html">Necklace Sets</a>
+      <a href="#">Bangles</a>
+      <a href="#">Earrings</a>
+      <a href="#">Rings</a>
+      <a href="#">New Arrivals</a>
+      <a href="#">Wholesale</a>
+    </nav>
+    <div class="navicons">
+      <a href="#" aria-label="Search">🔍</a>
+      <a href="#" aria-label="Account">👤</a>
+      <a href="#" aria-label="Wishlist" style="position:relative;">♡<span class="badge">3</span></a>
+      <a href="#" aria-label="Cart" style="position:relative;">🛍<span class="badge">2</span></a>
+    </div>
+  </div>
+</header>
+
+<div class="shop-banner">
+  <img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?q=80&w=1600&auto=format&fit=crop" alt="Curated jewellery collection display" />
+  <div class="overlay">
+    <div class="eyebrow" style="color:var(--gold);">1,200+ Designs</div>
+    <h1 style="font-family:'Playfair Display',serif;font-size:clamp(30px,4vw,46px);font-weight:600;">Shop All Jewellery</h1>
+    <div class="breadcrumb" style="margin-top:10px;"><a href="index.html" style="color:var(--cream);">Home</a><span style="margin:0 8px;color:rgba(255,248,231,0.5);">/</span><span>Shop</span></div>
+  </div>
+</div>
+
+<div class="container">
+  <div class="shop-layout">
+
+    <aside class="sidebar">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;">
+        <h2 style="font-family:'Playfair Display',serif;font-size:18px;font-weight:600;">Filters</h2>
+        <span class="clear-filters">Clear All</span>
+      </div>
+
+      <div class="filter-block">
+        <h3>Category</h3>
+        <ul>
+          <li><label><input type="checkbox" checked /> Bridal Sets <span class="count">48</span></label></li>
+          <li><label><input type="checkbox" /> Necklace Sets <span class="count">136</span></label></li>
+          <li><label><input type="checkbox" /> Bangles <span class="count">92</span></label></li>
+          <li><label><input type="checkbox" /> Earrings <span class="count">210</span></label></li>
+          <li><label><input type="checkbox" /> Rings <span class="count">74</span></label></li>
+          <li><label><input type="checkbox" /> Maang Tikka <span class="count">38</span></label></li>
+        </ul>
+      </div>
+
+      <div class="filter-block">
+        <h3>Price Range</h3>
+        <div class="price-slider">
+          <input type="range" min="200" max="10000" value="4500" />
+          <div class="price-range-vals"><span>₹200</span><span>₹10,000+</span></div>
+        </div>
+      </div>
+
+      <div class="filter-block">
+        <h3>Occasion</h3>
+        <ul>
+          <li><label><input type="checkbox" /> Wedding <span class="count">96</span></label></li>
+          <li><label><input type="checkbox" /> Festive <span class="count">112</span></label></li>
+          <li><label><input type="checkbox" /> Daily Wear <span class="count">204</span></label></li>
+          <li><label><input type="checkbox" /> Party <span class="count">88</span></label></li>
+        </ul>
+      </div>
+
+      <div class="filter-block">
+        <h3>Color</h3>
+        <div class="color-swatches">
+          <div class="sw sw-gold active"></div>
+          <div class="sw sw-rose"></div>
+          <div class="sw sw-silver"></div>
+          <div class="sw sw-red"></div>
+          <div class="sw sw-green"></div>
+          <div class="sw sw-multi"></div>
+        </div>
+      </div>
+
+      <div class="filter-block">
+        <h3>Material</h3>
+        <ul>
+          <li><label><input type="checkbox" /> Kundan <span class="count">64</span></label></li>
+          <li><label><input type="checkbox" /> Polki <span class="count">42</span></label></li>
+          <li><label><input type="checkbox" /> Antique Gold <span class="count">158</span></label></li>
+          <li><label><input type="checkbox" /> Meenakari <span class="count">37</span></label></li>
+          <li><label><input type="checkbox" /> Pearl <span class="count">71</span></label></li>
+        </ul>
+      </div>
+    </aside>
+
+    <div class="main-col">
+      <div class="search-bar">
+        <input type="text" placeholder="Search for necklace sets, bangles, earrings..." />
+        <button aria-label="Search">🔍</button>
+      </div>
+
+      <div class="toolbar">
+        <p class="count">Showing 1–12 of 1,248 results</p>
+        <div class="sort">
+          <span style="color:#777;">Sort by</span>
+          <select>
+            <option>Newest</option>
+            <option>Popular</option>
+            <option>Price: Low to High</option>
+            <option>Price: High to Low</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="product-grid">
+
+        <div class="pcard">
+          <div class="pimg">
+            <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?q=80&w=900&auto=format&fit=crop" alt="Meera Kundan Necklace Set" />
+            <span class="ptag">Best Seller</span>
+            <button class="pwish" aria-label="Wishlist">♡</button>
+            <div class="quick-add">Quick Add</div>
+          </div>
+          <p class="pcat">Necklace Sets</p>
+          <h3>Meera Kundan Necklace Set</h3>
+          <div class="pprice"><span class="now">₹2,499</span><span class="was">₹3,999</span><span class="off">38% OFF</span></div>
+          <div class="stars">★★★★★ <span>(128)</span></div>
+        </div>
+
+        <div class="pcard">
+          <div class="pimg">
+            <img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?q=80&w=900&auto=format&fit=crop" alt="Royal Kundan Bridal Set" />
+            <span class="ptag">Bridal</span>
+            <button class="pwish" aria-label="Wishlist">♡</button>
+            <div class="quick-add">Quick Add</div>
+          </div>
+          <p class="pcat">Bridal Sets</p>
+          <h3>Royal Kundan Bridal Set</h3>
+          <div class="pprice"><span class="now">₹4,499</span></div>
+          <div class="stars">★★★★★ <span>(85)</span></div>
+        </div>
+
+        <div class="pcard">
+          <div class="pimg">
+            <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?q=80&w=900&auto=format&fit=crop" alt="Antique Temple Bangle Set" />
+            <span class="ptag sale">New</span>
+            <button class="pwish" aria-label="Wishlist">♡</button>
+            <div class="quick-add">Quick Add</div>
+          </div>
+          <p class="pcat">Bangles</p>
+          <h3>Antique Temple Bangle Set (2pc)</h3>
+          <div class="pprice"><span class="now">₹1,299</span><span class="was">₹1,899</span><span class="off">32% OFF</span></div>
+          <div class="stars">★★★★☆ <span>(64)</span></div>
+        </div>
+
+        <div class="pcard">
+          <div class="pimg">
+            <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?q=80&w=900&auto=format&fit=crop" alt="Pearl Drop Jhumka Earrings" />
+            <span class="ptag">Trending</span>
+            <button class="pwish" aria-label="Wishlist">♡</button>
+            <div class="quick-add">Quick Add</div>
+          </div>
+          <p class="pcat">Earrings</p>
+          <h3>Pearl Drop Jhumka Earrings</h3>
+          <div class="pprice"><span class="now">₹699</span><span class="was">₹999</span><span class="off">30% OFF</span></div>
+          <div class="stars">★★★★★ <span>(212)</span></div>
+        </div>
+
+        <div class="pcard">
+          <div class="pimg">
+            <img src="https://images.unsplash.com/photo-1602173574767-37ac01994b2a?q=80&w=900&auto=format&fit=crop" alt="Royal Polki Maang Tikka" />
+            <span class="ptag sale">-25%</span>
+            <button class="pwish" aria-label="Wishlist">♡</button>
+            <div class="quick-add">Quick Add</div>
+          </div>
+          <p class="pcat">Maang Tikka</p>
+          <h3>Royal Polki Maang Tikka</h3>
+          <div class="pprice"><span class="now">₹899</span><span class="was">₹1,199</span><span class="off">25% OFF</span></div>
+          <div class="stars">★★★★☆ <span>(47)</span></div>
+        </div>
+
+        <div class="pcard">
+          <div class="pimg">
+            <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?q=80&w=900&auto=format&fit=crop" alt="Emerald Stone Adjustable Ring" />
+            <span class="ptag">New</span>
+            <button class="pwish" aria-label="Wishlist">♡</button>
+            <div class="quick-add">Quick Add</div>
+          </div>
+          <p class="pcat">Rings</p>
+          <h3>Emerald Stone Adjustable Ring</h3>
+          <div class="pprice"><span class="now">₹449</span></div>
+          <div class="stars">★★★★★ <span>(19)</span></div>
+        </div>
+
+        <div class="pcard">
+          <div class="pimg">
+            <img src="https://images.unsplash.com/photo-1573408301185-9146fe634ad0?q=80&w=900&auto=format&fit=crop" alt="Layered Coin Necklace Set" />
+            <span class="ptag">New</span>
+            <button class="pwish" aria-label="Wishlist">♡</button>
+            <div class="quick-add">Quick Add</div>
+          </div>
+          <p class="pcat">Necklace Sets</p>
+          <h3>Layered Coin Necklace Set</h3>
+          <div class="pprice"><span class="now">₹1,799</span></div>
+          <div class="stars">★★★★☆ <span>(8)</span></div>
+        </div>
+
+        <div class="pcard">
+          <div class="pimg">
+            <img src="https://images.unsplash.com/photo-1620656798579-1984d9e87df7?q=80&w=900&auto=format&fit=crop" alt="Classic Gold-Plated Hoops" />
+            <span class="ptag">New</span>
+            <button class="pwish" aria-label="Wishlist">♡</button>
+            <div class="quick-add">Quick Add</div>
+          </div>
+          <p class="pcat">Earrings</p>
+          <h3>Classic Gold-Plated Hoops</h3>
+          <div class="pprice"><span class="now">₹349</span></div>
+          <div class="stars">★★★★★ <span>(33)</span></div>
+        </div>
+
+        <div class="pcard">
+          <div class="pimg">
+            <img src="https://images.unsplash.com/photo-1758995116383-f51775896add?q=80&w=900&auto=format&fit=crop" alt="Meenakari Kada bangle with ornate gold design" />
+            <span class="ptag">New</span>
+            <button class="pwish" aria-label="Wishlist">♡</button>
+            <div class="quick-add">Quick Add</div>
+          </div>
+          <p class="pcat">Bangles</p>
+          <h3>Meenakari Kada (Single)</h3>
+          <div class="pprice"><span class="now">₹999</span></div>
+          <div class="stars">★★★★☆ <span>(11)</span></div>
+        </div>
+
+        <div class="pcard">
+          <div class="pimg">
+            <img src="https://images.unsplash.com/photo-1610694955371-d4a3e0ce4b52?q=80&w=900&auto=format&fit=crop" alt="Polki Choker and Earring Set" />
+            <span class="ptag">Bridal</span>
+            <button class="pwish" aria-label="Wishlist">♡</button>
+            <div class="quick-add">Quick Add</div>
+          </div>
+          <p class="pcat">Bridal Sets</p>
+          <h3>Polki Choker &amp; Earring Set</h3>
+          <div class="pprice"><span class="now">₹3,799</span><span class="was">₹4,999</span><span class="off">24% OFF</span></div>
+          <div class="stars">★★★★★ <span>(56)</span></div>
+        </div>
+
+        <div class="pcard">
+          <div class="pimg">
+            <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?q=80&w=900&auto=format&fit=crop" alt="Stackable Stone Ring Set" />
+            <span class="ptag sale">-20%</span>
+            <button class="pwish" aria-label="Wishlist">♡</button>
+            <div class="quick-add">Quick Add</div>
+          </div>
+          <p class="pcat">Rings</p>
+          <h3>Stackable Stone Ring Set (3pc)</h3>
+          <div class="pprice"><span class="now">₹599</span><span class="was">₹749</span><span class="off">20% OFF</span></div>
+          <div class="stars">★★★★☆ <span>(27)</span></div>
+        </div>
+
+        <div class="pcard">
+          <div class="pimg">
+            <img src="https://images.unsplash.com/photo-1630016260741-8aefe447a7e7?q=80&w=900&auto=format&fit=crop" alt="Chandbali Gold-Tone Earrings" />
+            <span class="ptag">Festive</span>
+            <button class="pwish" aria-label="Wishlist">♡</button>
+            <div class="quick-add">Quick Add</div>
+          </div>
+          <p class="pcat">Earrings</p>
+          <h3>Chandbali Gold-Tone Earrings</h3>
+          <div class="pprice"><span class="now">₹549</span></div>
+          <div class="stars">★★★★★ <span>(73)</span></div>
+        </div>
+
+      </div>
+
+      <div class="pagination">
+        <a href="#" class="active">1</a>
+        <a href="#">2</a>
+        <a href="#">3</a>
+        <a href="#">4</a>
+        <a href="#">→</a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<footer>© 2026 Shri Tirupati Art Jewellery. All rights reserved.</footer>
+
+</body>
+</html>

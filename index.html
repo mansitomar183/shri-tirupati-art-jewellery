@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Shri Tirupati Art Jewellery — Crafted Elegance for Every Occasion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --gold:#C9A227;
+    --gold-deep:#A9821B;
+    --ink:#111111;
+    --cream:#FFF8E7;
+    --ivory:#FBF7F0;
+    --maroon:#7E1F35;
+    --maroon-deep:#5E1626;
+    --bronze:#8A7A5C;
+    --line:rgba(17,17,17,0.08);
+    --line-gold:rgba(201,162,39,0.35);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Inter',sans-serif;
+    background:var(--ivory);
+    color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+  }
+  img{display:block;max-width:100%;}
+  a{text-decoration:none;color:inherit;}
+  .container{max-width:1280px;margin:0 auto;padding:0 24px;}
+
+  /* ---------- Eyebrow / Divider motif ---------- */
+  .eyebrow{
+    display:flex;align-items:center;gap:12px;
+    font-size:12px;letter-spacing:0.22em;text-transform:uppercase;
+    color:var(--gold-deep);font-weight:500;margin-bottom:14px;
+  }
+  .eyebrow::before{content:'';display:block;width:28px;height:1px;background:var(--gold);}
+  .section-title{
+    font-family:'Playfair Display',serif;
+    font-size:clamp(28px,3.6vw,46px);
+    font-weight:600;
+    line-height:1.15;
+    letter-spacing:-0.01em;
+  }
+  .gold-rule{
+    width:100%;height:1px;
+    background:linear-gradient(to right, transparent, var(--line-gold) 15%, var(--line-gold) 85%, transparent);
+    margin:0;
+  }
+  .gold-rule.tight{margin:48px 0;}
+
+  /* ---------- Header ---------- */
+  .topbar{
+    background:var(--ink);color:#EFE6D2;
+    font-size:12px;letter-spacing:0.06em;
+    text-align:center;padding:9px 0;
+  }
+  .topbar b{color:var(--gold);font-weight:500;}
+  header.main{
+    background:var(--ivory);
+    border-bottom:1px solid var(--line);
+    position:sticky;top:0;z-index:50;
+    backdrop-filter:blur(6px);
+  }
+  .navwrap{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px 24px;max-width:1280px;margin:0 auto;
+  }
+  .logo{
+    font-family:'Playfair Display',serif;
+    font-size:24px;font-weight:600;letter-spacing:0.02em;
+    display:flex;flex-direction:column;line-height:1;
+  }
+  .logo span{
+    font-size:10px;letter-spacing:0.32em;color:var(--bronze);
+    font-family:'Inter',sans-serif;font-weight:500;margin-top:5px;
+  }
+  nav.primary{display:flex;gap:34px;}
+  nav.primary a{
+    font-size:13.5px;letter-spacing:0.04em;font-weight:500;
+    color:var(--ink);position:relative;padding:6px 0;
+    transition:color .2s;
+  }
+  nav.primary a::after{
+    content:'';position:absolute;bottom:0;left:0;width:0;height:1px;
+    background:var(--gold);transition:width .25s ease;
+  }
+  nav.primary a:hover::after{width:100%;}
+  nav.primary a:hover{color:var(--gold-deep);}
+  .navicons{display:flex;align-items:center;gap:22px;}
+  .navicons a, .navicons button{
+    background:none;border:none;cursor:pointer;color:var(--ink);
+    display:flex;align-items:center;font-size:19px;position:relative;
+  }
+  .badge{
+    position:absolute;top:-6px;right:-9px;background:var(--maroon);color:#fff;
+    font-size:10px;font-weight:600;border-radius:50%;
+    width:16px;height:16px;display:flex;align-items:center;justify-content:center;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative;overflow:hidden;}
+  .hero-grid{
+    display:grid;grid-template-columns:1.05fr 1fr;
+    min-height:640px;
+  }
+  .hero-copy{
+    display:flex;flex-direction:column;justify-content:center;
+    padding:60px 70px;position:relative;z-index:2;
+    background:var(--ivory);
+  }
+  .hero-copy .eyebrow{color:var(--maroon);}
+  .hero-copy .eyebrow::before{background:var(--maroon);}
+  .hero-copy h1{
+    font-family:'Playfair Display',serif;
+    font-size:clamp(40px,6vw,72px);
+    line-height:1.06;font-weight:600;
+    letter-spacing:-0.01em;max-width:560px;
+  }
+  .hero-copy h1 em{
+    font-style:italic;color:var(--maroon);font-weight:500;
+    font-family:'Cormorant Garamond',serif;
+  }
+  .hero-copy p{
+    margin-top:22px;font-size:16px;color:#4a4a4a;max-width:440px;line-height:1.8;
+    font-weight:300;
+  }
+  .hero-actions{display:flex;gap:16px;margin-top:38px;flex-wrap:wrap;}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    padding:15px 32px;font-size:13.5px;letter-spacing:0.1em;
+    text-transform:uppercase;font-weight:500;border-radius:2px;
+    transition:all .25s ease;cursor:pointer;border:1px solid transparent;
+  }
+  .btn-primary{background:var(--ink);color:var(--cream);}
+  .btn-primary:hover{background:var(--maroon);}
+  .btn-outline{border:1px solid var(--ink);color:var(--ink);background:transparent;}
+  .btn-outline:hover{background:var(--ink);color:var(--cream);}
+  .hero-stats{display:flex;gap:48px;margin-top:56px;}
+  .hero-stats div{font-family:'Playfair Display',serif;font-size:28px;font-weight:600;}
+  .hero-stats p{font-size:11px;letter-spacing:0.15em;text-transform:uppercase;color:var(--bronze);margin-top:4px;font-weight:500;}
+
+  .hero-visual{
+    position:relative;background:var(--maroon-deep);
+    display:flex;align-items:center;justify-content:center;overflow:hidden;
+  }
+  .hero-visual img{
+    width:100%;height:100%;object-fit:cover;
+    mix-blend-mode:normal;
+  }
+  .hero-visual::after{
+    content:'';position:absolute;inset:0;
+    background:linear-gradient(135deg, rgba(126,31,53,0.18), transparent 60%);
+    pointer-events:none;
+  }
+  .hero-frame{
+    position:absolute;inset:24px;border:1px solid rgba(255,248,231,0.35);
+    pointer-events:none;
+  }
+  .hero-tag{
+    position:absolute;bottom:40px;left:40px;background:var(--ivory);
+    padding:18px 26px;max-width:230px;
+    border-left:3px solid var(--gold);
+  }
+  .hero-tag p:first-child{font-family:'Playfair Display',serif;font-size:15px;font-weight:600;}
+  .hero-tag p:last-child{font-size:12px;color:var(--bronze);margin-top:4px;line-height:1.5;}
+
+  /* ---------- Marquee strip ---------- */
+  .marquee-strip{
+    background:var(--ink);color:var(--cream);padding:14px 0;overflow:hidden;
+    border-top:1px solid var(--gold); border-bottom:1px solid var(--gold);
+  }
+  .marquee-track{
+    display:flex;gap:60px;white-space:nowrap;
+    animation:scroll 32s linear infinite;width:max-content;
+  }
+  .marquee-track span{
+    font-size:12px;letter-spacing:0.2em;text-transform:uppercase;font-weight:500;
+    display:flex;align-items:center;gap:60px;
+  }
+  .marquee-track span::after{content:'◆';color:var(--gold);font-size:9px;}
+  @keyframes scroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+  /* ---------- Section wrapper ---------- */
+  section{padding:88px 0;}
+  .section-head{
+    display:flex;justify-content:space-between;align-items:flex-end;
+    margin-bottom:48px;flex-wrap:wrap;gap:24px;
+  }
+  .section-head p.lead{
+    max-width:380px;color:#666;font-size:14.5px;line-height:1.8;font-weight:300;
+  }
+  .viewall{
+    font-size:12.5px;letter-spacing:0.12em;text-transform:uppercase;font-weight:500;
+    border-bottom:1px solid var(--ink);padding-bottom:4px;white-space:nowrap;
+    transition:color .2s, border-color .2s;
+  }
+  .viewall:hover{color:var(--gold-deep);border-color:var(--gold-deep);}
+
+  /* ---------- Category strip ---------- */
+  .cat-strip{
+    display:grid;grid-template-columns:repeat(6,1fr);gap:1px;
+    background:var(--line-gold);border:1px solid var(--line-gold);
+  }
+  .cat-card{
+    background:var(--ivory);padding:34px 18px;text-align:center;
+    transition:background .25s;cursor:pointer;
+  }
+  .cat-card:hover{background:var(--cream);}
+  .cat-card .ic{
+    width:64px;height:64px;border-radius:50%;border:1px solid var(--gold);
+    display:flex;align-items:center;justify-content:center;margin:0 auto 16px;
+    font-size:22px;color:var(--gold-deep);transition:transform .3s;
+    overflow:hidden;background:var(--cream);
+  }
+  .cat-card .ic img{width:100%;height:100%;object-fit:cover;}
+  .cat-card:hover .ic{transform:scale(1.08);border-color:var(--gold-deep);}
+  .cat-card p{font-family:'Playfair Display',serif;font-weight:600;font-size:15px;}
+  .cat-card span{font-size:11px;color:var(--bronze);letter-spacing:0.05em;}
+
+  /* ---------- Product grid ---------- */
+  .product-grid{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:28px;
+  }
+  .pcard{cursor:pointer;}
+  .pcard .pimg{
+    position:relative;aspect-ratio:3/4;overflow:hidden;
+    background:var(--cream);margin-bottom:16px;
+  }
+  .pcard .pimg img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease;}
+  .pcard:hover .pimg img{transform:scale(1.06);}
+  .ptag{
+    position:absolute;top:12px;left:12px;background:var(--ink);color:var(--cream);
+    font-size:10px;letter-spacing:0.12em;text-transform:uppercase;
+    padding:5px 10px;font-weight:500;
+  }
+  .ptag.sale{background:var(--maroon);}
+  .pwish{
+    position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:50%;
+    background:rgba(255,248,231,0.92);display:flex;align-items:center;justify-content:center;
+    font-size:15px;opacity:0;transform:translateY(-6px);transition:all .25s;
+  }
+  .pcard:hover .pwish{opacity:1;transform:translateY(0);}
+  .pcard .pcat{font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--bronze);font-weight:500;}
+  .pcard h3{
+    font-family:'Playfair Display',serif;font-size:17px;font-weight:600;
+    margin:6px 0 8px;line-height:1.35;
+  }
+  .pprice{display:flex;align-items:baseline;gap:10px;}
+  .pprice .now{font-size:16px;font-weight:600;}
+  .pprice .was{font-size:13px;color:#999;text-decoration:line-through;}
+  .pprice .off{font-size:11px;color:var(--maroon);font-weight:600;}
+  .stars{color:var(--gold);font-size:12px;letter-spacing:1px;margin-top:6px;}
+  .stars span{color:#999;font-size:11px;margin-left:6px;font-family:'Inter',sans-serif;}
+
+  /* ---------- Bridal Banner ---------- */
+  .bridal-banner{
+    background:var(--maroon-deep);color:var(--ivory);
+    display:grid;grid-template-columns:1fr 1fr;align-items:stretch;
+    overflow:hidden;
+  }
+  .bridal-copy{padding:80px 70px;display:flex;flex-direction:column;justify-content:center;}
+  .bridal-copy .eyebrow{color:var(--gold);}
+  .bridal-copy .eyebrow::before{background:var(--gold);}
+  .bridal-copy h2{
+    font-family:'Playfair Display',serif;font-size:clamp(32px,4.2vw,52px);
+    font-weight:600;line-height:1.15;margin-bottom:20px;
+  }
+  .bridal-copy p{color:#E8D6CF;font-size:15px;line-height:1.85;max-width:430px;font-weight:300;margin-bottom:36px;}
+  .bridal-img{position:relative;overflow:hidden;}
+  .bridal-img img{width:100%;height:100%;object-fit:cover;min-height:420px;}
+
+  /* ---------- Why choose us ---------- */
+  .why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);}
+  .why-card{background:var(--ivory);padding:44px 32px;}
+  .why-card .num{font-family:'Playfair Display',serif;font-style:italic;font-size:34px;color:var(--gold);margin-bottom:18px;}
+  .why-card h4{font-family:'Playfair Display',serif;font-size:18px;font-weight:600;margin-bottom:10px;}
+  .why-card p{font-size:13.5px;color:#666;line-height:1.8;font-weight:300;}
+
+  /* ---------- Reviews ---------- */
+  .review-bg{background:var(--ink);color:var(--cream);}
+  .review-bg .eyebrow{color:var(--gold);}
+  .review-bg .eyebrow::before{background:var(--gold);}
+  .review-bg .section-title{color:var(--cream);}
+  .review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;}
+  .review-card{
+    border:1px solid rgba(255,248,231,0.14);padding:34px;
+    background:rgba(255,248,231,0.03);
+  }
+  .review-card .stars{color:var(--gold);margin-bottom:18px;font-size:13px;letter-spacing:2px;}
+  .review-card p.txt{font-size:14.5px;line-height:1.85;color:#D9CFC2;font-weight:300;margin-bottom:26px;font-style:italic;font-family:'Cormorant Garamond',serif;}
+  .review-who{display:flex;align-items:center;gap:14px;}
+  .review-avatar{
+    width:42px;height:42px;border-radius:50%;background:var(--maroon);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Playfair Display',serif;font-weight:600;font-size:15px;color:var(--cream);
+    overflow:hidden;flex-shrink:0;
+  }
+  .review-avatar img{width:100%;height:100%;object-fit:cover;}
+  .review-who p:first-child{font-weight:500;font-size:14px;}
+  .review-who p:last-child{font-size:12px;color:var(--bronze);}
+
+  /* ---------- Instagram ---------- */
+  .insta-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;}
+  .insta-grid div{aspect-ratio:1/1;overflow:hidden;position:relative;cursor:pointer;}
+  .insta-grid img{width:100%;height:100%;object-fit:cover;transition:transform .5s;}
+  .insta-grid div:hover img{transform:scale(1.08);}
+  .insta-grid div::after{
+    content:'\2764';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    background:rgba(126,31,53,0);color:#fff;font-size:20px;opacity:0;transition:all .3s;
+  }
+  .insta-grid div:hover::after{background:rgba(126,31,53,0.45);opacity:1;}
+
+  /* ---------- Newsletter ---------- */
+  .newsletter{
+    background:var(--cream);border-top:1px solid var(--line-gold);border-bottom:1px solid var(--line-gold);
+    text-align:center;padding:90px 24px;
+  }
+  .newsletter .eyebrow{justify-content:center;}
+  .newsletter h2{
+    font-family:'Playfair Display',serif;font-size:clamp(28px,3.5vw,42px);font-weight:600;
+    margin-bottom:14px;
+  }
+  .newsletter p{color:#777;font-size:14.5px;max-width:440px;margin:0 auto 32px;line-height:1.8;font-weight:300;}
+  .nform{display:flex;max-width:440px;margin:0 auto;border:1px solid var(--ink);}
+  .nform input{
+    flex:1;border:none;background:transparent;padding:16px 20px;font-size:14px;
+    font-family:'Inter',sans-serif;color:var(--ink);outline:none;
+  }
+  .nform input::placeholder{color:#999;}
+  .nform button{
+    background:var(--ink);color:var(--cream);border:none;padding:0 30px;
+    font-size:12.5px;letter-spacing:0.12em;text-transform:uppercase;font-weight:500;
+    cursor:pointer;transition:background .2s;
+  }
+  .nform button:hover{background:var(--maroon);}
+
+  /* ---------- Footer ---------- */
+  footer{background:var(--ink);color:#C9C2B4;padding:80px 0 0;}
+  .footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr 1.2fr;gap:40px;padding-bottom:60px;}
+  .footer-grid h5{
+    font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold);
+    font-weight:500;margin-bottom:22px;
+  }
+  .footer-grid a{display:block;font-size:13.5px;color:#C9C2B4;margin-bottom:12px;transition:color .2s;}
+  .footer-grid a:hover{color:var(--gold);}
+  .footer-logo{font-family:'Playfair Display',serif;font-size:26px;font-weight:600;color:var(--cream);margin-bottom:16px;}
+  .footer-grid p{font-size:13.5px;line-height:1.9;color:#9C9588;max-width:280px;}
+  .foot-social{display:flex;gap:14px;margin-top:22px;}
+  .foot-social a{
+    width:36px;height:36px;border:1px solid #444;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;font-size:14px;margin:0;
+  }
+  .foot-social a:hover{border-color:var(--gold);}
+  .foot-bottom{
+    border-top:1px solid #2A2A2A;padding:24px 0;display:flex;justify-content:space-between;
+    font-size:12.5px;color:#7C7567;flex-wrap:wrap;gap:12px;
+  }
+  .foot-bottom a{margin:0;display:inline;color:#7C7567;}
+  .foot-bottom a:hover{color:var(--gold);}
+  .foot-bottom-links{display:flex;gap:24px;}
+
+  /* ---------- WhatsApp float ---------- */
+  .wa-float{
+    position:fixed;bottom:28px;right:28px;width:56px;height:56px;border-radius:50%;
+    background:#25D366;display:flex;align-items:center;justify-content:center;
+    color:#fff;font-size:26px;box-shadow:0 6px 20px rgba(0,0,0,0.2);z-index:60;
+    cursor:pointer;
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:1024px){
+    nav.primary{display:none;}
+    .hero-grid{grid-template-columns:1fr;}
+    .hero-copy{padding:50px 28px;}
+    .hero-visual{min-height:380px;}
+    .cat-strip{grid-template-columns:repeat(3,1fr);}
+    .product-grid{grid-template-columns:repeat(2,1fr);gap:18px;}
+    .bridal-banner{grid-template-columns:1fr;}
+    .bridal-copy{padding:50px 28px;}
+    .why-grid{grid-template-columns:repeat(2,1fr);}
+    .review-grid{grid-template-columns:1fr;gap:20px;}
+    .insta-grid{grid-template-columns:repeat(3,1fr);}
+    .footer-grid{grid-template-columns:1fr 1fr;gap:32px;}
+  }
+  @media (max-width:600px){
+    .container{padding:0 16px;}
+    section{padding:60px 0;}
+    .hero-stats{gap:28px;}
+    .cat-strip{grid-template-columns:repeat(2,1fr);}
+    .footer-grid{grid-template-columns:1fr 1fr;}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">FREE SHIPPING ON PREPAID ORDERS ABOVE ₹999 &nbsp;|&nbsp; <b>WHOLESALE ENQUIRIES WELCOME</b> — WhatsApp +91 98765 43210</div>
+
+<header class="main">
+  <div class="navwrap">
+    <div class="logo">Shri Tirupati <span>ART JEWELLERY</span></div>
+    <nav class="primary">
+      <a href="#">Home</a>
+      <a href="#">Bridal</a>
+      <a href="#">Necklace Sets</a>
+      <a href="#">Bangles</a>
+      <a href="#">Earrings</a>
+      <a href="#">Rings</a>
+      <a href="#">New Arrivals</a>
+      <a href="#">Wholesale</a>
+    </nav>
+    <div class="navicons">
+      <a href="#" aria-label="Search">🔍</a>
+      <a href="#" aria-label="Account">👤</a>
+      <a href="#" aria-label="Wishlist" style="position:relative;">♡<span class="badge">3</span></a>
+      <a href="#" aria-label="Cart" style="position:relative;">🛍<span class="badge">2</span></a>
+    </div>
+  </div>
+</header>
+
+<section class="hero" style="padding:0;">
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <div class="eyebrow">New Wedding Collection 2026</div>
+      <h1>Heirloom beauty,<br>made for <em>today's</em> bride.</h1>
+      <p>Handcrafted Kundan, Polki and Antique Gold-finish jewellery — designed in Jaipur, loved across India. Bridal sets, necklace sets, bangles and more, trusted by 25,000+ women.</p>
+      <div class="hero-actions">
+        <a href="#" class="btn btn-primary">Shop Bridal Collection</a>
+        <a href="#" class="btn btn-outline">View New Arrivals</a>
+      </div>
+      <div class="hero-stats">
+        <div><div>25K+</div><p>Happy Customers</p></div>
+        <div><div>1200+</div><p>Designs in Stock</p></div>
+        <div><div>4.8★</div><p>Average Rating</p></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?q=80&w=1200&auto=format&fit=crop" alt="Bridal jewellery set on display" />
+      <div class="hero-frame"></div>
+      <div class="hero-tag">
+        <p>Royal Kundan Bridal Set</p>
+        <p>Studded with pearls &amp; AD stones — ₹4,499</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee-strip">
+  <div class="marquee-track">
+    <span>Bridal Sets</span><span>Necklace Sets</span><span>Bangles</span><span>Earrings</span>
+    <span>Rings</span><span>Maang Tikka</span><span>Wholesale Pricing Available</span>
+    <span>Bridal Sets</span><span>Necklace Sets</span><span>Bangles</span><span>Earrings</span>
+    <span>Rings</span><span>Maang Tikka</span><span>Wholesale Pricing Available</span>
+  </div>
+</div>
+
+<section>
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">Shop by Category</div>
+        <h2 class="section-title">Find your perfect piece</h2>
+      </div>
+      <p class="lead">From everyday earrings to statement bridal sets — explore our full range of artificial and antique jewellery.</p>
+    </div>
+    <div class="cat-strip">
+      <div class="cat-card"><div class="ic"><img src="https://images.unsplash.com/photo-1610694955371-d4a3e0ce4b52?q=80&w=200&auto=format&fit=crop" alt="Bridal Sets" /></div><p>Bridal Sets</p><span>48 designs</span></div>
+      <div class="cat-card"><div class="ic"><img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?q=80&w=200&auto=format&fit=crop" alt="Necklace Sets" /></div><p>Necklace Sets</p><span>136 designs</span></div>
+      <div class="cat-card"><div class="ic"><img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?q=80&w=200&auto=format&fit=crop" alt="Bangles" /></div><p>Bangles</p><span>92 designs</span></div>
+      <div class="cat-card"><div class="ic"><img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?q=80&w=200&auto=format&fit=crop" alt="Earrings" /></div><p>Earrings</p><span>210 designs</span></div>
+      <div class="cat-card"><div class="ic"><img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?q=80&w=200&auto=format&fit=crop" alt="Rings" /></div><p>Rings</p><span>74 designs</span></div>
+      <div class="cat-card"><div class="ic"><img src="https://images.unsplash.com/photo-1602173574767-37ac01994b2a?q=80&w=200&auto=format&fit=crop" alt="Maang Tikka" /></div><p>Maang Tikka</p><span>38 designs</span></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0;">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">Curated For You</div>
+        <h2 class="section-title">Featured Collection</h2>
+      </div>
+      <a href="#" class="viewall">View All Products →</a>
+    </div>
+    <div class="product-grid">
+
+      <div class="pcard">
+        <div class="pimg">
+          <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?q=80&w=900&auto=format&fit=crop" alt="Kundan necklace set" />
+          <span class="ptag">Best Seller</span>
+          <button class="pwish" aria-label="Add to wishlist">♡</button>
+        </div>
+        <p class="pcat">Necklace Sets</p>
+        <h3>Meera Kundan Necklace Set</h3>
+        <div class="pprice"><span class="now">₹2,499</span><span class="was">₹3,999</span><span class="off">38% OFF</span></div>
+        <div class="stars">★★★★★ <span>(128)</span></div>
+      </div>
+
+      <div class="pcard">
+        <div class="pimg">
+          <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?q=80&w=900&auto=format&fit=crop" alt="Gold bangles set" />
+          <span class="ptag sale">New</span>
+          <button class="pwish" aria-label="Add to wishlist">♡</button>
+        </div>
+        <p class="pcat">Bangles</p>
+        <h3>Antique Temple Bangle Set (2pc)</h3>
+        <div class="pprice"><span class="now">₹1,299</span><span class="was">₹1,899</span><span class="off">32% OFF</span></div>
+        <div class="stars">★★★★☆ <span>(64)</span></div>
+      </div>
+
+      <div class="pcard">
+        <div class="pimg">
+          <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?q=80&w=900&auto=format&fit=crop" alt="Jhumka earrings" />
+          <span class="ptag">Trending</span>
+          <button class="pwish" aria-label="Add to wishlist">♡</button>
+        </div>
+        <p class="pcat">Earrings</p>
+        <h3>Pearl Drop Jhumka Earrings</h3>
+        <div class="pprice"><span class="now">₹699</span><span class="was">₹999</span><span class="off">30% OFF</span></div>
+        <div class="stars">★★★★★ <span>(212)</span></div>
+      </div>
+
+      <div class="pcard">
+        <div class="pimg">
+          <img src="https://images.unsplash.com/photo-1602173574767-37ac01994b2a?q=80&w=900&auto=format&fit=crop" alt="Bridal maang tikka" />
+          <span class="ptag sale">-25%</span>
+          <button class="pwish" aria-label="Add to wishlist">♡</button>
+        </div>
+        <p class="pcat">Maang Tikka</p>
+        <h3>Royal Polki Maang Tikka</h3>
+        <div class="pprice"><span class="now">₹899</span><span class="was">₹1,199</span><span class="off">25% OFF</span></div>
+        <div class="stars">★★★★☆ <span>(47)</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="bridal-banner" style="padding:0;">
+  <div class="bridal-copy">
+    <div class="eyebrow">The Wedding Edit</div>
+    <h2>Bridal jewellery, built for your big day</h2>
+    <p>Complete bridal sets with matching necklace, earrings, maang tikka and bangles — in Kundan, Polki and Meenakari work. Trusted by brides across India for that perfect photo-ready finish.</p>
+    <div class="hero-actions">
+      <a href="#" class="btn btn-primary" style="background:var(--gold);color:var(--ink);">Explore Bridal Sets</a>
+      <a href="#" class="btn btn-outline" style="border-color:var(--cream);color:var(--cream);">Book a Styling Call</a>
+    </div>
+  </div>
+  <div class="bridal-img">
+    <img src="https://images.unsplash.com/photo-1610694955371-d4a3e0ce4b52?q=80&w=1200&auto=format&fit=crop" alt="Indian bride wearing full bridal jewellery set" />
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">Just Landed</div>
+        <h2 class="section-title">New Arrivals</h2>
+      </div>
+      <a href="#" class="viewall">View All →</a>
+    </div>
+    <div class="product-grid">
+
+      <div class="pcard">
+        <div class="pimg">
+          <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?q=80&w=900&auto=format&fit=crop" alt="Statement ring" />
+          <span class="ptag">New</span>
+          <button class="pwish" aria-label="Add to wishlist">♡</button>
+        </div>
+        <p class="pcat">Rings</p>
+        <h3>Emerald Stone Adjustable Ring</h3>
+        <div class="pprice"><span class="now">₹449</span></div>
+        <div class="stars">★★★★★ <span>(19)</span></div>
+      </div>
+
+      <div class="pcard">
+        <div class="pimg">
+          <img src="https://images.unsplash.com/photo-1573408301185-9146fe634ad0?q=80&w=900&auto=format&fit=crop" alt="Layered necklace" />
+          <span class="ptag">New</span>
+          <button class="pwish" aria-label="Add to wishlist">♡</button>
+        </div>
+        <p class="pcat">Necklace Sets</p>
+        <h3>Layered Coin Necklace Set</h3>
+        <div class="pprice"><span class="now">₹1,799</span></div>
+        <div class="stars">★★★★☆ <span>(8)</span></div>
+      </div>
+
+      <div class="pcard">
+        <div class="pimg">
+          <img src="https://images.unsplash.com/photo-1620656798579-1984d9e87df7?q=80&w=900&auto=format&fit=crop" alt="Gold hoop earrings" />
+          <span class="ptag">New</span>
+          <button class="pwish" aria-label="Add to wishlist">♡</button>
+        </div>
+        <p class="pcat">Earrings</p>
+        <h3>Classic Gold-Plated Hoops</h3>
+        <div class="pprice"><span class="now">₹349</span></div>
+        <div class="stars">★★★★★ <span>(33)</span></div>
+      </div>
+
+      <div class="pcard">
+        <div class="pimg">
+          <img src="https://images.unsplash.com/photo-1758995116383-f51775896add?q=80&w=900&auto=format&fit=crop" alt="Meenakari Kada bangle with ornate gold design" />
+          <span class="ptag">New</span>
+          <button class="pwish" aria-label="Add to wishlist">♡</button>
+        </div>
+        <p class="pcat">Bangles</p>
+        <h3>Meenakari Kada (Single)</h3>
+        <div class="pprice"><span class="now">₹999</span></div>
+        <div class="stars">★★★★☆ <span>(11)</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section style="background:var(--cream);">
+  <div class="container">
+    <div class="section-head" style="margin-bottom:0;">
+      <div>
+        <div class="eyebrow">Our Promise</div>
+        <h2 class="section-title">Why shop with us</h2>
+      </div>
+    </div>
+  </div>
+  <div class="gold-rule tight"></div>
+  <div class="why-grid">
+    <div class="why-card"><div class="num">01</div><h4>Authentic Craftsmanship</h4><p>Every piece hand-finished by skilled artisans from Jaipur's jewellery quarter, using premium AD stones and gold-polish work.</p></div>
+    <div class="why-card"><div class="num">02</div><h4>Pan-India Delivery</h4><p>Fast, insured shipping across India with real-time tracking — COD available on every order.</p></div>
+    <div class="why-card"><div class="num">03</div><h4>7-Day Easy Returns</h4><p>Not the perfect match? Return or exchange within 7 days, no questions asked.</p></div>
+    <div class="why-card"><div class="num">04</div><h4>Wholesale Friendly</h4><p>Bulk pricing for resellers and boutique owners — minimum order quantities start at just 6 pieces.</p></div>
+  </div>
+</section>
+
+<section class="review-bg">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">Real Stories</div>
+        <h2 class="section-title">Loved by our customers</h2>
+      </div>
+    </div>
+    <div class="review-grid">
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="txt">"Ordered the Kundan bridal set for my wedding and it looked exactly like the pictures — even better in person. Got so many compliments!"</p>
+        <div class="review-who">
+          <div class="review-avatar"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=100&auto=format&fit=crop" alt="Priya Sharma" /></div>
+          <div><p>Priya Sharma</p><p>Verified Buyer — Jaipur</p></div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="txt">"As a boutique owner, I source from Shri Tirupati every season. Quality is consistent and the wholesale rates are unbeatable."</p>
+        <div class="review-who">
+          <div class="review-avatar"><img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=100&auto=format&fit=crop" alt="Anjali Reddy" /></div>
+          <div><p>Anjali Reddy</p><p>Reseller — Hyderabad</p></div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★☆</div>
+        <p class="txt">"The earrings are lightweight and comfortable for all-day wear, and the gold polish hasn't faded even after months of use."</p>
+        <div class="review-who">
+          <div class="review-avatar"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=100&auto=format&fit=crop" alt="Riya Kapoor" /></div>
+          <div><p>Riya Kapoor</p><p>Verified Buyer — Delhi</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-bottom:0;">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">@shritirupatijewellery</div>
+        <h2 class="section-title">Follow our world</h2>
+      </div>
+    </div>
+  </div>
+  <div class="insta-grid">
+    <div><img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?q=80&w=400&auto=format&fit=crop" alt="Pearl jhumka earrings styled for festive wear" /></div>
+    <div><img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?q=80&w=400&auto=format&fit=crop" alt="Kundan necklace set on ivory display" /></div>
+    <div><img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?q=80&w=400&auto=format&fit=crop" alt="Antique gold bangles stacked together" /></div>
+    <div><img src="https://images.unsplash.com/photo-1602173574767-37ac01994b2a?q=80&w=400&auto=format&fit=crop" alt="Polki maang tikka close-up detail" /></div>
+    <div><img src="https://images.unsplash.com/photo-1610694955371-d4a3e0ce4b52?q=80&w=400&auto=format&fit=crop" alt="Indian bride wearing full bridal jewellery" /></div>
+    <div><img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?q=80&w=400&auto=format&fit=crop" alt="Royal Kundan bridal set flat lay" /></div>
+  </div>
+</section>
+
+<section class="newsletter">
+  <div class="eyebrow">Stay In The Loop</div>
+  <h2>Get 10% off your first order</h2>
+  <p>Subscribe for early access to new collections, bridal lookbooks and exclusive wholesale offers.</p>
+  <form class="nform" onsubmit="event.preventDefault(); this.querySelector('input').value='Thank you — check your inbox!';">
+    <input type="email" placeholder="Enter your email address" required />
+    <button type="submit">Subscribe</button>
+  </form>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">Shri Tirupati</div>
+        <p>Premium artificial &amp; bridal jewellery, crafted in Jaipur and shipped across India. Retail and wholesale welcome.</p>
+        <div class="foot-social">
+          <a href="#" aria-label="Instagram">IG</a>
+          <a href="#" aria-label="Facebook">FB</a>
+          <a href="#" aria-label="WhatsApp">WA</a>
+          <a href="#" aria-label="YouTube">YT</a>
+        </div>
+      </div>
+      <div>
+        <h5>Shop</h5>
+        <a href="#">Bridal Sets</a>
+        <a href="#">Necklace Sets</a>
+        <a href="#">Bangles</a>
+        <a href="#">Earrings</a>
+        <a href="#">Rings</a>
+        <a href="#">New Arrivals</a>
+      </div>
+      <div>
+        <h5>Help</h5>
+        <a href="#">Track Order</a>
+        <a href="#">Shipping Policy</a>
+        <a href="#">Returns &amp; Exchange</a>
+        <a href="#">Size Guide</a>
+        <a href="#">FAQs</a>
+      </div>
+      <div>
+        <h5>Company</h5>
+        <a href="#">About Us</a>
+        <a href="#">Wholesale Enquiry</a>
+        <a href="#">Contact Us</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+      </div>
+      <div>
+        <h5>Visit Us</h5>
+        <p>Shri Tirupati Art Jewellery<br>Johari Bazaar, Jaipur<br>Rajasthan, India 302003</p>
+        <p style="margin-top:14px;">+91 98765 43210<br>hello@shritirupatijewellery.in</p>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p>© 2026 Shri Tirupati Art Jewellery. All rights reserved.</p>
+      <div class="foot-bottom-links">
+        <a href="#">Privacy</a><a href="#">Terms</a><a href="#">Sitemap</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<a href="#" class="wa-float" aria-label="Chat on WhatsApp">💬</a>
+
+</body>
+</html>
